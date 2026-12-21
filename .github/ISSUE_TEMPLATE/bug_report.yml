@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in OpenAV does not work as expected
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `openav info` and `openav self-test`
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: The desktop app writes logs to `<data dir>/logs/openav.log`. Remove personal paths if you want.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: OpenAV version
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, Linux, macOS, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install OpenAV?
+      options: [Installer from GitHub Releases, CLI archive from GitHub Releases, Built from source]

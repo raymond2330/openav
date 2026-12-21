@@ -1,0 +1,31 @@
+# Used by the "Threat intelligence" discussion category (create that category in
+# the repository settings with the slug "threat-intelligence").
+title: "[Threat] "
+labels: ["threat-intel"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share campaigns, indicators and detection ideas. **Do not post malware files or
+        working download links** — defang URLs (hxxp://example[.]com).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is the threat, how does it spread, what does it do?
+    validations:
+      required: true
+  - type: textarea
+    id: indicators
+    attributes:
+      label: Indicators (SHA-256 hashes, file names, registry keys, domains)
+      render: text
+  - type: textarea
+    id: detection
+    attributes:
+      label: Detection idea or draft YARA rule
+      render: yara
+  - type: textarea
+    id: references
+    attributes:
+      label: References

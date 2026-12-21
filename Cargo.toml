@@ -1,0 +1,89 @@
+[workspace]
+members = [".", "src-tauri"]
+# `cargo build` / `cargo test` at the repo root only touch the engine + CLI.
+# The desktop app is built with `cargo build -p openav-gui` or `cargo tauri build`.
+default-members = ["."]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/raymond2330/openav"
+authors = ["OpenAV contributors"]
+
+[package]
+name = "openav"
+description = "Open-source antivirus engine and CLI: hash + YARA signatures, heuristics, ML and behavioral monitoring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "README.md"
+build = "build.rs"
+
+[lib]
+name = "openav"
+path = "src/lib.rs"
+
+[[bin]]
+name = "openav"
+path = "src/main.rs"
+
+[features]
+default = ["ml", "native"]
+# ONNX machine-learning scanner (pure-Rust inference via tract, no native runtime to install).
+ml = ["dep:tract-onnx"]
+# C++ byte-analysis routines in native/ (a pure-Rust fallback is used when disabled).
+native = []
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+dirs = "6"
+goblin = "0.9"
+hex = "0.4"
+memchr = "2.7"
+notify = "8.0"
+open = "5"
+rayon = "1.10"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+# Pinned: sysinfo changes its process API between minor versions.
+sysinfo = "=0.33.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tract-onnx = { version = "0.21", optional = true }
+ureq = "2.12"
+walkdir = "2.5"
+yara-x = "1.25"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+# Microsoft's official Win32 bindings (already used by notify and winreg): scan-thread
+# priority, drive types for full scans and USB protection, and the administrator prompt
+# for the optional "block programs on USB drives" policy.
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true

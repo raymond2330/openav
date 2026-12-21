@@ -1,0 +1,39 @@
+[package]
+name = "openav-gui"
+description = "OpenAV desktop application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[[bin]]
+name = "openav-gui"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+openav = { path = ".." }
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# `tray-icon`: system tray icon so protection keeps running when the window is closed.
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+# Official Tauri plugins. Autostart registers OpenAV to start when the user signs in to the
+# computer; single-instance makes a second launch show the running copy instead of starting
+# a second set of protection services.
+tauri-plugin-autostart = "2.7"
+tauri-plugin-single-instance = "2.5"
+# Official Tauri plugin: desktop notifications (USB scan results while OpenAV is in the tray).
+tauri-plugin-notification = "2.8"
+tracing = "0.1"
+
+[features]
+# Serve the bundled frontend through Tauri's custom protocol (production mode).
+# There is no dev server: the frontend is plain HTML/CSS/JS in ../frontend.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

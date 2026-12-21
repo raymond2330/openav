@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAV</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <nav class="sidebar">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="3"/>
+                    <path d="M10 16L14 20L22 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>OpenAV</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="active" data-view="dashboard">Dashboard</li>
+                <li data-view="scan">Scan</li>
+                <li data-view="quarantine">Quarantine</li>
+                <li data-view="protection">Protection &amp; Repair</li>
+                <li data-view="history">History</li>
+                <li data-view="settings">Settings</li>
+            </ul>
+            <div class="sidebar-footer" id="version-label"></div>
+        </nav>
+
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard-view" class="view active">
+                <h1>Protection status</h1>
+                <div class="card status-card" id="status-card">
+                    <div class="status-dot" id="status-dot"></div>
+                    <div class="card-content">
+                        <h2 id="status-title">Loading…</h2>
+                        <p id="status-text">Compiling signatures, this takes a few seconds.</p>
+                    </div>
+                    <button class="btn btn-primary" id="toggle-protection-btn">Turn on protection</button>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Last scan</h3>
+                        <p class="stat" id="stat-last-scan">—</p>
+                        <p class="stat-sub" id="stat-last-scan-sub"></p>
+                    </div>
+                    <div class="card">
+                        <h3>Detections</h3>
+                        <p class="stat" id="stat-detections">—</p>
+                        <p class="stat-sub" id="stat-quarantine"></p>
+                    </div>
+                    <div class="card">
+                        <h3>Signatures</h3>
+                        <p class="stat" id="stat-signatures">—</p>
+                        <p class="stat-sub" id="stat-signatures-sub"></p>
+                    </div>
+                    <div class="card">
+                        <h3>Machine learning</h3>
+                        <p class="stat-small" id="stat-ml">—</p>
+                    </div>
+                </div>
+                <div class="actions-row">
+                    <button class="btn btn-primary" id="dash-quick-scan-btn">Quick scan</button>
+                    <button class="btn btn-secondary" id="update-signatures-btn">Update signatures</button>
+                </div>
+            </section>
+
+            <!-- Scan -->
+            <section id="scan-view" class="view">
+                <h1>Scan</h1>
+                <div class="card boost-card">
+                    <div class="boost-text">
+                        <strong>Boost mode</strong>
+                        <span>Uses every CPU core at higher priority and skips files that haven't changed since they were last scanned clean. Any signature update rescans everything.</span>
+                    </div>
+                    <label class="switch" title="Boost mode">
+                        <input type="checkbox" id="boost-toggle" aria-label="Boost mode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="scan-options">
+                    <button class="btn btn-scan" data-scan="quick">
+                        <strong>Quick scan</strong><span>Downloads, Desktop, Documents, temp and Startup folders</span>
+                    </button>
+                    <button class="btn btn-scan" data-scan="full">
+                        <strong>Full scan</strong><span>Every internal disk and USB drive (can take a long time)</span>
+                    </button>
+                    <button class="btn btn-scan" data-scan="custom">
+                        <strong>Custom scan</strong><span>Choose a folder</span>
+                    </button>
+                </div>
+                <div id="scan-progress" class="card hidden">
+                    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                    <div class="row-between">
+                        <p id="scan-status">Preparing…</p>
+                        <button class="btn btn-small btn-secondary" id="cancel-scan-btn">Cancel</button>
+                    </div>
+                    <p class="muted ellipsis" id="scan-current"></p>
+                    <p class="muted" id="scan-details"></p>
+                </div>
+                <div id="scan-results" class="hidden">
+                    <h2>Threats</h2>
+                    <ul class="item-list" id="threat-list"></ul>
+                </div>
+            </section>
+
+            <!-- Quarantine -->
+            <section id="quarantine-view" class="view">
+                <h1>Quarantine</h1>
+                <p class="muted">Quarantined files are neutralised and cannot run. Restore a file only if you are sure it is safe.</p>
+                <ul class="item-list" id="quarantine-list"></ul>
+            </section>
+
+            <!-- Protection & Repair -->
+            <section id="protection-view" class="view">
+                <h1>Protection &amp; Repair</h1>
+                <div class="card">
+                    <h3>Real-time protection</h3>
+                    <ul class="plain-list" id="protection-details"></ul>
+                </div>
+
+                <div class="card">
+                    <h3>USB drives</h3>
+                    <p class="muted" id="usb-status">USB drives are scanned as soon as they are connected.</p>
+                    <ul class="plain-list" id="usb-events"></ul>
+                    <div class="setting-item hidden" id="usb-block-row">
+                        <span>
+                            <strong>Block programs on USB drives</strong><br>
+                            <span class="muted">Windows itself refuses to run programs from USB drives, so nothing on the drive can start before it is checked. Scripts are not blocked by Windows; OpenAV scans those. Needs administrator approval and applies to drives connected afterwards.</span>
+                        </span>
+                        <label class="switch" title="Block programs on USB drives">
+                            <input type="checkbox" id="usb-block-toggle" aria-label="Block programs on USB drives">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <h2>Behavior alerts</h2>
+                <ul class="item-list" id="alert-list"></ul>
+
+                <h2>Repair</h2>
+                <div class="actions-row">
+                    <button class="btn btn-secondary" id="scan-persistence-btn">Check autostart entries</button>
+                    <button class="btn btn-secondary" id="check-hosts-btn">Check hosts file</button>
+                </div>
+                <ul class="item-list" id="repair-list"></ul>
+            </section>
+
+            <!-- History -->
+            <section id="history-view" class="view">
+                <h1>History</h1>
+                <h2>Detections</h2>
+                <ul class="item-list" id="detection-list"></ul>
+                <h2>Scans</h2>
+                <table class="history-table">
+                    <thead>
+                        <tr><th>Started</th><th>Type</th><th>Files</th><th>Threats</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="scan-history-body"></tbody>
+                </table>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings-view" class="view">
+                <h1>Settings</h1>
+                <form id="settings-form" class="settings-form">
+                    <div class="settings-section">
+                        <h2>Detection</h2>
+                        <label class="setting-item"><span>Heuristic analysis</span><input type="checkbox" name="heuristics_enabled"></label>
+                        <label class="setting-item"><span>Machine-learning scanner (when a model is installed)</span><input type="checkbox" name="ml_enabled"></label>
+                        <label class="setting-item"><span>Maximum file size to scan (MB)</span><input type="number" min="1" name="max_file_size_mb"></label>
+                        <label class="setting-item"><span>Scan threads (0 = all CPU cores)</span><input type="number" min="0" name="scan_threads"></label>
+                        <label class="setting-item"><span>Boost mode for scans (all cores, skip unchanged files)</span><input type="checkbox" name="boost_mode"></label>
+                        <label class="setting-item"><span>When a file is malicious</span>
+                            <select name="action_on_malicious"><option value="quarantine">Quarantine</option><option value="report">Only report</option></select>
+                        </label>
+                        <label class="setting-item"><span>When a file is suspicious</span>
+                            <select name="action_on_suspicious"><option value="report">Only report</option><option value="quarantine">Quarantine</option></select>
+                        </label>
+                        <label class="setting-block"><span>Exclusions (one path per line)</span><textarea name="exclusions" rows="3"></textarea></label>
+                    </div>
+                    <div class="settings-section">
+                        <h2>Full scan</h2>
+                        <p class="muted">Full scans always cover internal disks and connected USB drives.</p>
+                        <label class="setting-item"><span>Include network drives (shared folders, NAS) — can be slow and loads the server</span><input type="checkbox" name="full_scan_network_drives"></label>
+                        <label class="setting-item"><span>Include CDs, DVDs and Blu-ray discs</span><input type="checkbox" name="full_scan_optical_drives"></label>
+                    </div>
+                    <div class="settings-section">
+                        <h2>Startup and background</h2>
+                        <label class="setting-item"><span>Start OpenAV automatically when this computer starts (runs in the system tray)</span><input type="checkbox" name="start_with_system"></label>
+                        <label class="setting-item"><span>Keep protecting when the window is closed (quit from the tray icon)</span><input type="checkbox" name="run_in_background"></label>
+                        <label class="setting-item"><span>Turn on real-time protection when OpenAV starts</span><input type="checkbox" name="realtime_on_startup"></label>
+                    </div>
+                    <div class="settings-section">
+                        <h2>Real-time protection</h2>
+                        <label class="setting-item"><span>Process behavior monitoring</span><input type="checkbox" name="behavior_monitoring"></label>
+                        <label class="setting-item"><span>Terminate processes that trigger high-severity behavior rules</span><input type="checkbox" name="behavior_block"></label>
+                        <label class="setting-item"><span>Ransomware guard (Documents, Desktop, Pictures)</span><input type="checkbox" name="ransomware_guard"></label>
+                        <label class="setting-item"><span>Scan USB drives as soon as they are connected</span><input type="checkbox" name="usb_scan_on_connect"></label>
+                        <label class="setting-block"><span>Watched folders (one per line, empty = Downloads, Desktop, Documents, Startup)</span><textarea name="realtime_paths" rows="3"></textarea></label>
+                    </div>
+                    <div class="settings-section">
+                        <h2>Community</h2>
+                        <label class="setting-item"><span>GitHub repository (owner/name)</span><input type="text" name="community_repo"></label>
+                        <label class="setting-item"><span>Branch</span><input type="text" name="community_branch"></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save settings</button>
+                </form>
+
+                <div class="settings-section">
+                    <h2>Maintenance</h2>
+                    <div class="actions-row">
+                        <button class="btn btn-secondary" id="self-test-btn">Run self-test</button>
+                        <button class="btn btn-secondary" id="check-app-update-btn">Check for app updates</button>
+                        <button class="btn btn-secondary" data-page="discussions">Community discussions</button>
+                        <button class="btn btn-secondary" data-page="repository">Project page</button>
+                    </div>
+                    <ul class="plain-list" id="maintenance-output"></ul>
+                    <p class="muted" id="data-dir-label"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="app.js"></script>
+</body>
+</html>

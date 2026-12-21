@@ -1,0 +1,3 @@
+sha256,name,severity,source,added
+# Hash signatures maintained by the core team. Format documented in signatures/README.md.
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f,EICAR-Test-File,high,eicar.org,2026-12-20

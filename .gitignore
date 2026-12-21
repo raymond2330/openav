@@ -1,0 +1,54 @@
+# Rust build output
+/target/
+**/*.rs.bk
+
+# Tauri generated files (regenerated on build)
+/src-tauri/gen/
+/src-tauri/target/
+/gen/
+
+# Old build artifacts of the frontend (the frontend has no build step)
+/frontend/dist/
+
+# Runtime data: never commit databases, quarantine vaults or logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+quarantine/
+*.oavq
+*.log
+logs/
+portable.txt
+
+# Models are distributed as GitHub Release assets, not through git
+*.onnx
+
+# Training data and environments
+training/.venv/
+training/venv/
+training/data/
+*.csv.gz
+__pycache__/
+*.pyc
+
+# Never commit malware samples
+samples/
+malware/
+*.malware
+*.vir
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings
+.env
+.env.*
+
+# Node (only used transiently by `npx @tauri-apps/cli`)
+node_modules/

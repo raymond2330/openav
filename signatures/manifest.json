@@ -1,0 +1,32 @@
+{
+  "version": 202612201744,
+  "generated_at": "2026-12-20T17:44:42Z",
+  "files": [
+    {
+      "path": "rules/default.yar",
+      "sha256": "a2055c8721a770e0ea12b806745ec816508900aa5ce8d311981c00bcb08ead3b",
+      "size": 5290
+    },
+    {
+      "path": "rules/removable_media.yar",
+      "sha256": "dcdd9c474bec9a386a5a51053a9a6fa4a596ba907cfef8f43fbe126096af8a85",
+      "size": 2603
+    },
+    {
+      "path": "signatures/allowlist.csv",
+      "sha256": "3ae09419504e119f77e5de299f6ea28bbbc98a802ed1321cbf7e669cf03c84eb",
+      "size": 171
+    },
+    {
+      "path": "signatures/hashes/community.csv",
+      "sha256": "6d5864a6d28d22b422441f07cadc5bd5cb46ad98d07667bf902908b799ac84e4",
+      "size": 199
+    },
+    {
+      "path": "signatures/hashes/openav-core.csv",
+      "sha256": "c1d1a5e845079c2c5c25e0114714b13d5f9a2ba75ea25a3ae448e2491db7a297",
+      "size": 231
+    }
+  ],
+  "models": []
+}

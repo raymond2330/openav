@@ -1,0 +1,50 @@
+# Regenerates signatures/manifest.json whenever rules or signatures change on main,
+# which is what makes merged community contributions reach every installation.
+
+name: Signature manifest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rules/**"
+      - "signatures/**"
+      - "!signatures/manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signatures-manifest
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Never publish signatures that do not load.
+      - run: python scripts/validate_signatures.py
+      - run: cargo run --release --no-default-features -- rules validate rules
+
+      - name: Regenerate manifest
+        run: python scripts/build_manifest.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- signatures/manifest.json; then
+            echo "manifest unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add signatures/manifest.json
+          git commit -m "Update signature manifest"
+          git push

@@ -1,0 +1,3 @@
+sha256,note
+# Files known to be clean that were falsely detected. Hashes here are never reported.
+# Add entries through a pull request linked to a "False positive" issue.

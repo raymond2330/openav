@@ -1,0 +1,46 @@
+# Field ids must match src/cloud/github_api.rs (pre-filled by `openav report --false-positive`).
+name: False positive
+description: OpenAV detected a file that is not malicious
+title: "[False positive] "
+labels: ["false-positive", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry about that! While we fix it, you can restore the file and stop it being detected
+        on your computer with `openav quarantine restore <id> --allow` (or *Restore & allow* in the app).
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256
+    validations:
+      required: true
+  - type: input
+    id: detection
+    attributes:
+      label: Detection name
+    validations:
+      required: true
+  - type: input
+    id: file-name
+    attributes:
+      label: File name
+  - type: input
+    id: file-size
+    attributes:
+      label: File size (bytes)
+  - type: input
+    id: engine-version
+    attributes:
+      label: OpenAV version
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+  - type: textarea
+    id: notes
+    attributes:
+      label: What is this file?
+      description: Product name, vendor, official download page. Is it digitally signed?
+    validations:
+      required: true

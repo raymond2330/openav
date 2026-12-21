@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability in OpenAV
+    url: https://github.com/raymond2330/openav/security/advisories/new
+    about: Please report vulnerabilities privately (see SECURITY.md), not as public issues.
+  - name: Questions and threat discussions
+    url: https://github.com/raymond2330/openav/discussions
+    about: Ask questions and discuss threats and detection ideas with the community.
