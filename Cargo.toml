@@ -58,7 +58,7 @@ sysinfo = "=0.33.1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 tract-onnx = { version = "0.21", optional = true }
-ureq = "2.12"
+ureq = "3.6"
 walkdir = "2.5"
 yara-x = "1.25"
 
