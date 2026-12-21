@@ -1,4 +1,4 @@
 # Training dependencies (only needed to train your own model, not to run OpenAV).
 numpy>=1.24
-scikit-learn>=1.3
+scikit-learn>=1.10.0
 onnx>=1.15
